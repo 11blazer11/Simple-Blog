@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <input name="title" value="{{ post.title }}" class="form-control mb-2">
+    <textarea name="content" class="form-control mb-2">{{ post.content }}</textarea>
+    <button class="btn btn-primary">Update</button>
+    <a href="{% url 'post_list' %}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}

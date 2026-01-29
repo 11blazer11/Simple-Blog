@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<a href="{% url 'post_create' %}" class="btn btn-success mb-3">➕ New Post</a>
+
+{% for post in posts %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h4>{{ post.title }}</h4>
+        <a href="{% url 'post_detail' post.id %}" class="btn btn-outline-primary btn-sm">
+            Read More →
+        </a>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
