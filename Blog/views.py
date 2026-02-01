@@ -7,7 +7,7 @@ def post_list(request):
 
 
 def post_detail(request, id):
-    post = Post.objects.filter(id=id).first()
+    post = Post.objects.get(id=id)
     return render(request, 'post_detail.html', {'post': post})
 
 
@@ -22,7 +22,7 @@ def post_create(request):
 
  
 def post_edit(request, id):
-    post = Post.objects.filter(id=id).first()
+    post = Post.objects.get(id=id)
     if request.method == 'POST':
         post.title = request.POST.get('title')
         post.content = request.POST.get('content')
@@ -33,7 +33,7 @@ def post_edit(request, id):
 
 
 def post_delete(request, id):
-    post = Post.objects.filter(id=id).first()
+    post = Post.objects.get(id=id)
     if request.method == 'POST':
         post.delete()
         return redirect('post_list')
